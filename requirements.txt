@@ -1,0 +1,3 @@
+# Python >= 3.10 (tested with 3.13)
+# Exact versions, so the program installs as tested.
+dearpygui==2.3.1

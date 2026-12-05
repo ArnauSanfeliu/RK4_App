@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "name": "Biocontention_v1",
+  "nodes": [
+    {
+      "id": 1,
+      "key": "production",
+      "label": "Production",
+      "name": "ttgR",
+      "species_label": "ttgR",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "alfa": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "alfa_ttgR"
+        }
+      },
+      "param_values": {
+        "alfa_ttgR": 1.0
+      },
+      "param_labels": {
+        "alfa": "alfa_ttgR"
+      },
+      "incoming": {},
+      "outgoing": {
+        "function": "ttgR",
+        "deg": "ttgR"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "repression",
+            "repress"
+          ],
+          [
+            "activation",
+            "activate"
+          ]
+        ],
+        "outputs": [
+          [
+            "function",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "ttgR",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_ttgR"
+        }
+      },
+      "param_values": {
+        "delta_ttgR": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_ttgR"
+      },
+      "incoming": {
+        "target": "ttgR"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 3,
+      "key": "production",
+      "label": "Production",
+      "name": "mazF",
+      "species_label": "mazF",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "alfa": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "alfa_mazF"
+        }
+      },
+      "param_values": {
+        "alfa_mazF": 1.0
+      },
+      "param_labels": {
+        "alfa": "alfa_mazF"
+      },
+      "incoming": {},
+      "outgoing": {
+        "function": "mazF",
+        "deg": "mazF"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "repression",
+            "repress"
+          ],
+          [
+            "activation",
+            "activate"
+          ]
+        ],
+        "outputs": [
+          [
+            "function",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "mazF",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_mazF"
+        }
+      },
+      "param_values": {
+        "delta_mazF": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_mazF"
+      },
+      "incoming": {
+        "target": "mazF"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 5,
+      "key": "extracellular",
+      "label": "Extracellular species",
+      "name": "Resv_ext",
+      "species_label": "Resv_ext",
+      "compartment": "external",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {
+        "input": "Sinusoid"
+      },
+      "params": {
+        "D": {
+          "value": 0.2,
+          "min": 0.0,
+          "max": 2.0,
+          "label": "D_Resv_ext"
+        },
+        "ext0": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 20.0,
+          "label": "ext0_Resv_ext"
+        },
+        "k": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "label": "k_Resv_ext"
+        },
+        "T_period": {
+          "value": 100.0,
+          "min": 0.01,
+          "max": 100.0,
+          "label": "T_period_Resv_ext"
+        },
+        "sin_range": {
+          "value": 1.0,
+          "min": 1,
+          "max": 10.0,
+          "label": "sin_range_Resv_ext"
+        }
+      },
+      "param_values": {
+        "D_Resv_ext": 0.2,
+        "ext0_Resv_ext": 1.0,
+        "k_Resv_ext": 1.0,
+        "T_period_Resv_ext": 100.0,
+        "sin_range_Resv_ext": 1.0
+      },
+      "param_labels": {
+        "D": "D_Resv_ext",
+        "ext0": "ext0_Resv_ext",
+        "k": "k_Resv_ext",
+        "T_period": "T_period_Resv_ext",
+        "sin_range": "sin_range_Resv_ext"
+      },
+      "incoming": {},
+      "outgoing": {
+        "species": "Resv_ext",
+        "deg": "Resv_ext"
+      },
+      "pins": {
+        "inputs": [],
+        "outputs": [
+          [
+            "species",
+            "extra"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "key": "cell_entry",
+      "label": "Cell entry",
+      "name": "Resv",
+      "species_label": "Resv",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {
+        "transport": "Simple diffusion"
+      },
+      "params": {
+        "k": {
+          "value": 0.5,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "k_Resv"
+        },
+        "volRatio": {
+          "value": 0.01,
+          "min": 0.0001,
+          "max": 1.0,
+          "label": "volRatio_Resv"
+        }
+      },
+      "param_values": {
+        "k_Resv": 0.5,
+        "volRatio_Resv": 0.01
+      },
+      "param_labels": {
+        "k": "k_Resv",
+        "volRatio": "volRatio_Resv"
+      },
+      "incoming": {
+        "external": "Resv_ext"
+      },
+      "outgoing": {
+        "internal": "Resv",
+        "deg": "Resv"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "external",
+            "extra"
+          ]
+        ],
+        "outputs": [
+          [
+            "internal",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "Resv_ext",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_Resv_ext"
+        }
+      },
+      "param_values": {
+        "delta_Resv_ext": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_Resv_ext"
+      },
+      "incoming": {
+        "target": "Resv_ext"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 8,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "Resv",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_Resv"
+        }
+      },
+      "param_values": {
+        "delta_Resv": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_Resv"
+      },
+      "incoming": {
+        "target": "Resv"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 9,
+      "key": "binding",
+      "label": "Complex formation",
+      "name": "RR",
+      "species_label": "RR",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {
+        "mode": "rapid equilibrium"
+      },
+      "params": {
+        "n1": {
+          "value": 1.0,
+          "min": 1.0,
+          "max": 6.0,
+          "label": "n1_RR_ttgR"
+        },
+        "n2": {
+          "value": 1.0,
+          "min": 1.0,
+          "max": 6.0,
+          "label": "n2_RR_Resv"
+        },
+        "KD": {
+          "value": 1.0,
+          "min": 0.0001,
+          "max": 100.0,
+          "label": "KD_RR"
+        }
+      },
+      "param_values": {
+        "n1_RR_ttgR": 1.0,
+        "n2_RR_Resv": 1.0,
+        "KD_RR": 1.0
+      },
+      "param_labels": {
+        "n1": "n1_RR_ttgR",
+        "n2": "n2_RR_Resv",
+        "KD": "KD_RR"
+      },
+      "incoming": {
+        "species 1": "ttgR",
+        "species 2": "Resv"
+      },
+      "outgoing": {
+        "complex": "RR",
+        "deg": "RR"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "species 1",
+            "species"
+          ],
+          [
+            "species 2",
+            "species"
+          ]
+        ],
+        "outputs": [
+          [
+            "complex",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "RR",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_RR"
+        }
+      },
+      "param_values": {
+        "delta_RR": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_RR"
+      },
+      "incoming": {
+        "target": "RR"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 11,
+      "key": "production",
+      "label": "Production",
+      "name": "mazE",
+      "species_label": "mazE",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "beta": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "beta_mazE"
+        },
+        "K_rep": {
+          "value": 1.0,
+          "min": 0.01,
+          "max": 20.0,
+          "label": "K_rep_mazE_ttgR"
+        },
+        "n_rep": {
+          "value": 2.0,
+          "min": 1.0,
+          "max": 4.0,
+          "label": "n_rep_mazE_ttgR"
+        }
+      },
+      "param_values": {
+        "beta_mazE": 1.0,
+        "K_rep_mazE_ttgR": 1.0,
+        "n_rep_mazE_ttgR": 2.0
+      },
+      "param_labels": {
+        "beta": "beta_mazE",
+        "K_rep": "K_rep_mazE_ttgR",
+        "n_rep": "n_rep_mazE_ttgR"
+      },
+      "incoming": {
+        "repression": "ttgR"
+      },
+      "outgoing": {
+        "function": "mazE",
+        "deg": "mazE"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "repression",
+            "repress"
+          ],
+          [
+            "activation",
+            "activate"
+          ]
+        ],
+        "outputs": [
+          [
+            "function",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "mazE",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_mazE"
+        }
+      },
+      "param_values": {
+        "delta_mazE": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_mazE"
+      },
+      "incoming": {
+        "target": "mazE"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 13,
+      "key": "binding",
+      "label": "Complex formation",
+      "name": "FEF",
+      "species_label": "FEF",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {
+        "mode": "rapid equilibrium"
+      },
+      "params": {
+        "n1": {
+          "value": 2.0,
+          "min": 1.0,
+          "max": 6.0,
+          "label": "n1_FEF_mazF"
+        },
+        "n2": {
+          "value": 1.0,
+          "min": 1.0,
+          "max": 6.0,
+          "label": "n2_FEF_mazE"
+        },
+        "KD": {
+          "value": 1.0,
+          "min": 0.0001,
+          "max": 100.0,
+          "label": "KD_FEF"
+        }
+      },
+      "param_values": {
+        "n1_FEF_mazF": 2.0,
+        "n2_FEF_mazE": 1.0,
+        "KD_FEF": 1.0
+      },
+      "param_labels": {
+        "n1": "n1_FEF_mazF",
+        "n2": "n2_FEF_mazE",
+        "KD": "KD_FEF"
+      },
+      "incoming": {
+        "species 1": "mazF",
+        "species 2": "mazE"
+      },
+      "outgoing": {
+        "complex": "FEF",
+        "deg": "FEF"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "species 1",
+            "species"
+          ],
+          [
+            "species 2",
+            "species"
+          ]
+        ],
+        "outputs": [
+          [
+            "complex",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "FEF",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_FEF"
+        }
+      },
+      "param_values": {
+        "delta_FEF": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_FEF"
+      },
+      "incoming": {
+        "target": "FEF"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": 1,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "ttgR",
+      "dst": 2,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 3,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "mazF",
+      "dst": 4,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 5,
+      "src_pin": "species",
+      "src_role": "extra",
+      "species": "Resv_ext",
+      "dst": 6,
+      "dst_pin": "external",
+      "dst_role": "extra"
+    },
+    {
+      "src": 5,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "Resv_ext",
+      "dst": 7,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 6,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "Resv",
+      "dst": 8,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 6,
+      "src_pin": "internal",
+      "src_role": "function",
+      "species": "Resv",
+      "dst": 9,
+      "dst_pin": "species_2",
+      "dst_role": "species"
+    },
+    {
+      "src": 1,
+      "src_pin": "function",
+      "src_role": "function",
+      "species": "ttgR",
+      "dst": 9,
+      "dst_pin": "species_1",
+      "dst_role": "species"
+    },
+    {
+      "src": 9,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "RR",
+      "dst": 10,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 11,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "mazE",
+      "dst": 12,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 1,
+      "src_pin": "function",
+      "src_role": "function",
+      "species": "ttgR",
+      "dst": 11,
+      "dst_pin": "repression",
+      "dst_role": "repress"
+    },
+    {
+      "src": 11,
+      "src_pin": "function",
+      "src_role": "function",
+      "species": "mazE",
+      "dst": 13,
+      "dst_pin": "species_2",
+      "dst_role": "species"
+    },
+    {
+      "src": 3,
+      "src_pin": "function",
+      "src_role": "function",
+      "species": "mazF",
+      "dst": 13,
+      "dst_pin": "species_1",
+      "dst_role": "species"
+    },
+    {
+      "src": 13,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "FEF",
+      "dst": 14,
+      "dst_pin": "target",
+      "dst_role": "target"
+    }
+  ],
+  "species": [
+    {
+      "name": "ttgR",
+      "compartment": "internal",
+      "declared_by": [
+        1
+      ]
+    },
+    {
+      "name": "mazF",
+      "compartment": "internal",
+      "declared_by": [
+        3
+      ]
+    },
+    {
+      "name": "Resv_ext",
+      "compartment": "external",
+      "declared_by": [
+        5
+      ]
+    },
+    {
+      "name": "Resv",
+      "compartment": "internal",
+      "declared_by": [
+        6
+      ]
+    },
+    {
+      "name": "RR",
+      "compartment": "internal",
+      "declared_by": [
+        9
+      ]
+    },
+    {
+      "name": "mazE",
+      "compartment": "internal",
+      "declared_by": [
+        11
+      ]
+    },
+    {
+      "name": "FEF",
+      "compartment": "internal",
+      "declared_by": [
+        13
+      ]
+    }
+  ],
+  "species_names": [
+    "ttgR",
+    "mazF",
+    "Resv_ext",
+    "Resv",
+    "RR",
+    "mazE",
+    "FEF"
+  ],
+  "initials": {},
+  "sim": {
+    "solver": "RK4",
+    "dt": 0.05,
+    "t_end": 0.0,
+    "speed": "1x (real)"
+  },
+  "layout": {
+    "nodes": {
+      "1": {
+        "key": "production",
+        "title": "Production",
+        "pos": [
+          127,
+          94
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "2": {
+        "key": "degradation",
+        "title": "ttgR",
+        "pos": [
+          348,
+          355
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "3": {
+        "key": "production",
+        "title": "Production",
+        "pos": [
+          959,
+          65
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "4": {
+        "key": "degradation",
+        "title": "mazF",
+        "pos": [
+          1182,
+          314
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "5": {
+        "key": "extracellular",
+        "title": "Extracellular species",
+        "pos": [
+          18,
+          710
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "6": {
+        "key": "cell_entry",
+        "title": "Cell entry",
+        "pos": [
+          350,
+          646
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "7": {
+        "key": "degradation",
+        "title": "Resv_ext",
+        "pos": [
+          242,
+          878
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "8": {
+        "key": "degradation",
+        "title": "Resv",
+        "pos": [
+          611,
+          990
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "9": {
+        "key": "binding",
+        "title": "Complex formation",
+        "pos": [
+          699,
+          521
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "10": {
+        "key": "degradation",
+        "title": "RR",
+        "pos": [
+          951,
+          910
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "11": {
+        "key": "production",
+        "title": "Production",
+        "pos": [
+          1036,
+          453
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "12": {
+        "key": "degradation",
+        "title": "mazE",
+        "pos": [
+          1272,
+          742
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "13": {
+        "key": "binding",
+        "title": "Complex formation",
+        "pos": [
+          1338,
+          232
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "14": {
+        "key": "degradation",
+        "title": "FEF",
+        "pos": [
+          1575,
+          663
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      }
+    },
+    "padding": [
+      10,
+      8
+    ]
+  }
+}

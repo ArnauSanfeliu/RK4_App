@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "name": "toggle_switch",
+  "nodes": [
+    {
+      "id": 1,
+      "key": "production",
+      "label": "Production",
+      "name": "A",
+      "species_label": "A",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "beta": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "beta_A"
+        },
+        "K_rep": {
+          "value": 1.0,
+          "min": 0.01,
+          "max": 20.0,
+          "label": "K_rep_A_B"
+        },
+        "n_rep": {
+          "value": 2.0,
+          "min": 1.0,
+          "max": 4.0,
+          "label": "n_rep_A_B"
+        }
+      },
+      "param_values": {
+        "beta_A": 1.0,
+        "K_rep_A_B": 1.0,
+        "n_rep_A_B": 2.0
+      },
+      "param_labels": {
+        "beta": "beta_A",
+        "K_rep": "K_rep_A_B",
+        "n_rep": "n_rep_A_B"
+      },
+      "incoming": {
+        "repression": "B"
+      },
+      "outgoing": {
+        "function": "A",
+        "deg": "A"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "repression",
+            "repress"
+          ],
+          [
+            "activation",
+            "activate"
+          ]
+        ],
+        "outputs": [
+          [
+            "function",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "A",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_A"
+        }
+      },
+      "param_values": {
+        "delta_A": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_A"
+      },
+      "incoming": {
+        "target": "A"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 3,
+      "key": "production",
+      "label": "Production",
+      "name": "B",
+      "species_label": "B",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "beta": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "beta_B"
+        },
+        "K_rep": {
+          "value": 1.0,
+          "min": 0.01,
+          "max": 20.0,
+          "label": "K_rep_B_A"
+        },
+        "n_rep": {
+          "value": 2.0,
+          "min": 1.0,
+          "max": 4.0,
+          "label": "n_rep_B_A"
+        }
+      },
+      "param_values": {
+        "beta_B": 1.0,
+        "K_rep_B_A": 1.0,
+        "n_rep_B_A": 2.0
+      },
+      "param_labels": {
+        "beta": "beta_B",
+        "K_rep": "K_rep_B_A",
+        "n_rep": "n_rep_B_A"
+      },
+      "incoming": {
+        "repression": "A"
+      },
+      "outgoing": {
+        "function": "B",
+        "deg": "B"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "repression",
+            "repress"
+          ],
+          [
+            "activation",
+            "activate"
+          ]
+        ],
+        "outputs": [
+          [
+            "function",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "B",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_B"
+        }
+      },
+      "param_values": {
+        "delta_B": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_B"
+      },
+      "incoming": {
+        "target": "B"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": 1,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "A",
+      "dst": 2,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 3,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "B",
+      "dst": 4,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 1,
+      "src_pin": "function",
+      "src_role": "function",
+      "species": "A",
+      "dst": 3,
+      "dst_pin": "repression",
+      "dst_role": "repress"
+    },
+    {
+      "src": 3,
+      "src_pin": "function",
+      "src_role": "function",
+      "species": "B",
+      "dst": 1,
+      "dst_pin": "repression",
+      "dst_role": "repress"
+    }
+  ],
+  "species": [
+    {
+      "name": "A",
+      "compartment": "internal",
+      "declared_by": [
+        1
+      ]
+    },
+    {
+      "name": "B",
+      "compartment": "internal",
+      "declared_by": [
+        3
+      ]
+    }
+  ],
+  "species_names": [
+    "A",
+    "B"
+  ],
+  "initials": {
+    "A": 0.10000000149011612
+  },
+  "sim": {
+    "solver": "RK4",
+    "dt": 0.05,
+    "t_end": 0.0,
+    "speed": "1x (real)"
+  },
+  "layout": {
+    "nodes": {
+      "1": {
+        "key": "production",
+        "title": "Production",
+        "pos": [
+          355,
+          254
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "2": {
+        "key": "degradation",
+        "title": "A",
+        "pos": [
+          574,
+          556
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "3": {
+        "key": "production",
+        "title": "Production",
+        "pos": [
+          731,
+          261
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "4": {
+        "key": "degradation",
+        "title": "B",
+        "pos": [
+          943,
+          566
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      }
+    },
+    "padding": [
+      10,
+      8
+    ]
+  }
+}

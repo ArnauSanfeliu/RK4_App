@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "name": "Inducible GFP",
+  "nodes": [
+    {
+      "id": 1,
+      "key": "extracellular",
+      "label": "Extracellular species",
+      "name": "AHL",
+      "species_label": "AHL",
+      "compartment": "external",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {
+        "input": "Bolus at t=0"
+      },
+      "params": {
+        "D": {
+          "value": 0.2,
+          "min": 0.0,
+          "max": 2.0,
+          "label": "D_AHL"
+        },
+        "ext0": {
+          "value": 5.0,
+          "min": 0.0,
+          "max": 20.0,
+          "label": "ext0_AHL"
+        }
+      },
+      "param_values": {
+        "D_AHL": 0.2,
+        "ext0_AHL": 5.0
+      },
+      "param_labels": {
+        "D": "D_AHL",
+        "ext0": "ext0_AHL"
+      },
+      "incoming": {},
+      "outgoing": {
+        "species": "AHL",
+        "deg": "AHL"
+      },
+      "pins": {
+        "inputs": [],
+        "outputs": [
+          [
+            "species",
+            "extra"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "key": "cell_entry",
+      "label": "Cell entry",
+      "name": "AHLin",
+      "species_label": "AHLin",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {
+        "transport": "Simple diffusion"
+      },
+      "params": {
+        "k": {
+          "value": 0.5,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "k_AHLin"
+        },
+        "volRatio": {
+          "value": 0.01,
+          "min": 0.0001,
+          "max": 1.0,
+          "label": "volRatio_AHLin"
+        }
+      },
+      "param_values": {
+        "k_AHLin": 0.5,
+        "volRatio_AHLin": 0.01
+      },
+      "param_labels": {
+        "k": "k_AHLin",
+        "volRatio": "volRatio_AHLin"
+      },
+      "incoming": {
+        "external": "AHL"
+      },
+      "outgoing": {
+        "internal": "AHLin",
+        "deg": "AHLin"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "external",
+            "extra"
+          ]
+        ],
+        "outputs": [
+          [
+            "internal",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "key": "production",
+      "label": "Production",
+      "name": "GFP",
+      "species_label": "GFP",
+      "compartment": "internal",
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "beta": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "label": "beta_GFP"
+        },
+        "K_act": {
+          "value": 1.0,
+          "min": 0.01,
+          "max": 20.0,
+          "label": "K_act_GFP_AHLin"
+        },
+        "n_act": {
+          "value": 2.0,
+          "min": 1.0,
+          "max": 4.0,
+          "label": "n_act_GFP_AHLin"
+        }
+      },
+      "param_values": {
+        "beta_GFP": 1.0,
+        "K_act_GFP_AHLin": 1.0,
+        "n_act_GFP_AHLin": 2.0
+      },
+      "param_labels": {
+        "beta": "beta_GFP",
+        "K_act": "K_act_GFP_AHLin",
+        "n_act": "n_act_GFP_AHLin"
+      },
+      "incoming": {
+        "activation": "AHLin"
+      },
+      "outgoing": {
+        "function": "GFP",
+        "deg": "GFP"
+      },
+      "pins": {
+        "inputs": [
+          [
+            "repression",
+            "repress"
+          ],
+          [
+            "activation",
+            "activate"
+          ]
+        ],
+        "outputs": [
+          [
+            "function",
+            "function"
+          ],
+          [
+            "deg",
+            "degrad"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "GFP",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_GFP"
+        }
+      },
+      "param_values": {
+        "delta_GFP": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_GFP"
+      },
+      "incoming": {
+        "target": "GFP"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": 5,
+      "key": "degradation",
+      "label": "Degradation",
+      "name": null,
+      "species_label": "AHLin",
+      "compartment": null,
+      "is_probe": false,
+      "is_custom": false,
+      "eq": null,
+      "options": {},
+      "params": {
+        "delta": {
+          "value": 0.1,
+          "min": 0.0,
+          "max": 5.0,
+          "label": "delta_AHLin"
+        }
+      },
+      "param_values": {
+        "delta_AHLin": 0.1
+      },
+      "param_labels": {
+        "delta": "delta_AHLin"
+      },
+      "incoming": {
+        "target": "AHLin"
+      },
+      "outgoing": {},
+      "pins": {
+        "inputs": [
+          [
+            "target",
+            "target"
+          ]
+        ],
+        "outputs": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": 1,
+      "src_pin": "species",
+      "src_role": "extra",
+      "species": "AHL",
+      "dst": 2,
+      "dst_pin": "external",
+      "dst_role": "extra"
+    },
+    {
+      "src": 2,
+      "src_pin": "internal",
+      "src_role": "function",
+      "species": "AHLin",
+      "dst": 3,
+      "dst_pin": "activation",
+      "dst_role": "activate"
+    },
+    {
+      "src": 3,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "GFP",
+      "dst": 4,
+      "dst_pin": "target",
+      "dst_role": "target"
+    },
+    {
+      "src": 2,
+      "src_pin": "deg",
+      "src_role": "degrad",
+      "species": "AHLin",
+      "dst": 5,
+      "dst_pin": "target",
+      "dst_role": "target"
+    }
+  ],
+  "species": [
+    {
+      "name": "AHL",
+      "compartment": "external",
+      "declared_by": [
+        1
+      ]
+    },
+    {
+      "name": "AHLin",
+      "compartment": "internal",
+      "declared_by": [
+        2
+      ]
+    },
+    {
+      "name": "GFP",
+      "compartment": "internal",
+      "declared_by": [
+        3
+      ]
+    }
+  ],
+  "species_names": [
+    "AHL",
+    "AHLin",
+    "GFP"
+  ],
+  "initials": {},
+  "sim": {
+    "solver": "RK4",
+    "dt": 0.05,
+    "t_end": 30.0,
+    "speed": "4x"
+  },
+  "layout": {
+    "nodes": {
+      "1": {
+        "key": "extracellular",
+        "title": "Extracellular species",
+        "pos": [
+          -115,
+          106
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "2": {
+        "key": "cell_entry",
+        "title": "Cell entry",
+        "pos": [
+          205,
+          99
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "3": {
+        "key": "production",
+        "title": "Production",
+        "pos": [
+          545,
+          24
+        ],
+        "collapsed": false,
+        "hint": "",
+        "eq": null
+      },
+      "4": {
+        "key": "degradation",
+        "title": "GFP",
+        "pos": [
+          802,
+          282
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      },
+      "5": {
+        "key": "degradation",
+        "title": "AHLin",
+        "pos": [
+          509,
+          422
+        ],
+        "collapsed": true,
+        "hint": "",
+        "eq": null
+      }
+    },
+    "padding": [
+      10,
+      8
+    ]
+  }
+}

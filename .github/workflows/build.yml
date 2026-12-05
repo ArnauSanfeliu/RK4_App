@@ -1,0 +1,117 @@
+name: Build RK4 for Windows, Linux and macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: RK4-Windows
+          - os: ubuntu-latest
+            artifact: RK4-Linux
+          - os: macos-latest
+            artifact: RK4-macOS
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install "pyinstaller>=6,<7"
+
+      - name: Build Windows executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name RK4 `
+            --icon assets/rk4.ico `
+            --collect-all dearpygui `
+            --add-data "assets;assets" `
+            --add-data "fonts;fonts" `
+            --add-data "docs;docs" `
+            main.py
+
+      - name: Build Linux executable
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir \
+            --name RK4 \
+            --collect-all dearpygui \
+            --add-data "assets:assets" \
+            --add-data "fonts:fonts" \
+            --add-data "docs:docs" \
+            main.py
+
+      - name: Build macOS application
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          python -m PyInstaller --noconfirm --clean --windowed --onedir \
+            --name RK4 \
+            --collect-all dearpygui \
+            --add-data "assets:assets" \
+            --add-data "fonts:fonts" \
+            --add-data "docs:docs" \
+            main.py
+
+      - name: Package Linux build
+        if: runner.os == 'Linux'
+        shell: bash
+        run: tar -czf RK4-Linux.tar.gz -C dist RK4
+
+      - name: Package macOS application
+        if: runner.os == 'macOS'
+        shell: bash
+        run: ditto -c -k --sequesterRsrc --keepParent dist/RK4.app RK4-macOS.zip
+
+      - name: Upload Windows build
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/RK4.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Linux build
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: RK4-Linux.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload macOS application
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: RK4-macOS.zip
+          if-no-files-found: error
+          retention-days: 30

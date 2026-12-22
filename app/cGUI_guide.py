@@ -131,10 +131,15 @@ def run_viewer(path=None):
     if body is not None:
         dpg.bind_font(body)
 
-    dpg.create_viewport(title="RK4 solver - User guide", small_icon=str(resource_dir() / "assets" / "rk4.ico"), 
-                        large_icon=str(resource_dir() / "assets" / "rk4.ico"), 
+    viewport_kwargs = {}
+    if sys.platform == "win32":
+        icon_path = str(resource_dir() / "assets" / "rk4.ico")
+        viewport_kwargs.update(small_icon=icon_path, large_icon=icon_path)
+
+    dpg.create_viewport(title="RK4 solver - User guide",
                         width=880, height=760,
-                        clear_color=S.COL_VIEWPORT_CLEAR)
+                        clear_color=S.COL_VIEWPORT_CLEAR,
+                        **viewport_kwargs)
     dpg.set_viewport_min_width(500)
     dpg.set_viewport_min_height(300)
     dpg.set_primary_window("guide_main", True)

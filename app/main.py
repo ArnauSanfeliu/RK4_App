@@ -1,4 +1,3 @@
-
 """Entry point.
 
     python main.py            the simulator
@@ -6,10 +5,11 @@
                               starts it this way, as a separate process)
 """
 
+
 import sys
 import dearpygui.dearpygui as dpg
 
-from cResources import load_fonts, base_font_scale,resource_dir
+from cResources import load_fonts, base_font_scale, resource_dir
 
 
 def main():
@@ -26,14 +26,23 @@ def main():
     app = App(font_id_repo=fonts, base_font_scale=base_font_scale(fonts))
     app.build_ui()
 
+    viewport_kwargs = {}
+    # The repository contains a Windows .ico. Dear PyGui's viewport icon
+    # arguments are only passed on Windows; avoid using that .ico on macOS/Linux.
+    if sys.platform == "win32":
+        icon_path = str(resource_dir() / "assets" / "rk4.ico")
+        viewport_kwargs.update(
+            small_icon=icon_path,
+            large_icon=icon_path,
+        )
+
     dpg.create_viewport(
         title="RK4 solver",
-        small_icon=str(resource_dir() / "assets" / "rk4.ico"),
-        large_icon=str(resource_dir() / "assets" / "rk4.ico"),
         width=900,
         height=600,
         resizable=True,
-        clear_color=(15, 17, 24)
+        clear_color=(15, 17, 24),
+        **viewport_kwargs,
     )
 
     # Below this size the layout stops making sense
@@ -56,5 +65,5 @@ def main():
     dpg.destroy_context()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

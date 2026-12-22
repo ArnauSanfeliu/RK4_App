@@ -19,15 +19,8 @@ BASE_FONT_SCALE = 1.0 / FONT_OVERSAMPLE
 # Extra glyphs used by hints and the guide (bullets, dashes, arrows)
 EXTRA_GLYPH_RANGES = ((0x2000, 0x206F), (0x2190, 0x21FF))
 
-
 def resource_dir() -> Path:
-    """Folder with the app resources (fonts/, docs/).
-
-    Running from source it is the folder of this file, wherever the command
-    is launched from. In a PyInstaller build it is the unpacked bundle.
-    """
-    if getattr(sys, "frozen", False):
-        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+    """Folder with the app resources (fonts/, assets/, docs/)."""
     return Path(__file__).resolve().parent
 
 

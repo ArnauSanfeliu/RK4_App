@@ -2554,9 +2554,34 @@ class BlackboardTab:
 # not available, the caller falls back to DPG's dialog). The dialog is
 # modal and blocks the DPG loop while open, as any "Save as" does.
 
+import subprocess
+import sys
+
+def _mac_dialog(command, title, initial_dir, default_name=""):
+    """Native macOS dialog in a separate process (no tkinter)."""
+    script = f'''on run argv
+    set startDir to POSIX file (item 2 of argv)
+    return POSIX path of ({command})
+end run'''
+    try:
+        r = subprocess.run(
+            ["osascript", "-e", script, title,
+             initial_dir or os.path.expanduser("~"), default_name],
+            capture_output=True, text=True)
+    except OSError:
+        return None
+    if r.returncode == 0:
+        return r.stdout.rstrip("\n")
+    return "" if "-128" in r.stderr else None      # -128 = cancelled
+
 def native_open_dialog(title="Open file", initial_dir=None,
                        filetypes=(("JSON files", "*.json"), ("All files", "*.*"))):
     """The OS "Open" dialog."""
+
+    if sys.platform == "darwin":
+        return _mac_dialog("choose file with prompt (item 1 of argv) "
+                        "default location startDir", title, initial_dir)
+    
     try:
         import tkinter
         from tkinter import filedialog
@@ -2593,6 +2618,16 @@ def native_save_dialog(title="Save file", default_name="circuit.json",
                        filetypes=(("JSON files", "*.json"), ("All files", "*.*"))):
     """The OS "Save as" dialog (tkinter calls the native one on Windows,
     macOS and most Linux desktops)."""
+
+    if sys.platform == "darwin":
+        path = _mac_dialog("choose file name with prompt (item 1 of argv) "
+                           "default name (item 3 of argv) "
+                           "default location startDir",
+                           title, initial_dir, default_name)
+        if path and not path.lower().endswith(extension):
+            path += extension
+        return path
+    
     try:
         import tkinter
         from tkinter import filedialog

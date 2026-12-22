@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Builds
+build/
+dist/
+
+# Releases generades
+*.zip
+manifest.json
+
+# Sistema operatiu
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

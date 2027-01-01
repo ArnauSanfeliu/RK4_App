@@ -1,0 +1,76 @@
+name: Release app
+
+# Runs when you push a tag such as v1.1.0
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  # 1. Cheap check first: the tag must match app/app.json
+  check:
+    name: Check the version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Tag matches app/app.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          APP=$(python3 -c "import json; print(json.load(open('app/app.json'))['version'])")
+          if [ "$TAG" != "$APP" ]; then
+            echo "::error::Tag is v$TAG but app/app.json says $APP"
+            exit 1
+          fi
+          echo "Releasing version $APP"
+
+  # 2. The same tests as on every push, on all three systems
+  test:
+    name: Tests
+    needs: check
+    uses: ./.github/workflows/test.yml
+
+  # 3. Build the zip and the manifest, and publish the Release
+  release:
+    name: Publish the release
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write          # needed to create a Release
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the zip and manifest.json
+        run: python scripts/make_release.py
+
+      - name: Release notes from CHANGELOG.md
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          version = os.environ["VERSION"].removeprefix("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          match = re.search(rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+                            text, re.S | re.M)
+          if not match or not match.group(1).strip():
+              sys.exit(f"::error::CHANGELOG.md has no section for [{version}]")
+          open("dist/notes.md", "w", encoding="utf-8").write(match.group(1).strip() + "\n")
+          PY
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/RK4-app-*.zip dist/manifest.json \
+            --title "RK4 $GITHUB_REF_NAME" \
+            --notes-file dist/notes.md \
+            --verify-tag \
+            --latest

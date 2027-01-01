@@ -2,8 +2,6 @@ name: Build RK4 for Windows, Linux and macOS
 
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: read

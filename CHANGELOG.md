@@ -29,7 +29,11 @@ When a change affects results (a different equation, a numerical fix) or the cir
 * The project moved from the shared iGEM GitLab to its own repository, github.com/ArnauSanfeliu/RK4_App. Release tags are now `v1.1.0`, and branch names need no folder prefix.
 * The application code now lives in `app/`: start it with `python app/main.py`.
 * `main_crossplatform.py` is merged into `main.py`. The window icon is only set on Windows, in the main window and in the guide window.
-* The line endings of `CONTRIBUTING.md` are now LF, like the other documents.
+* `README.md` and `CONTRIBUTING.md` describe the new repository and layout, how to run the tests and how to publish a release.
+
+### Removed
+
+* `build.bat` and `RK4.spec`, which built a Windows executable locally.
 
 ### Fixed
 

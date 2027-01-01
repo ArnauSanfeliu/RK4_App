@@ -10,7 +10,9 @@ Most contributions fall into one of three kinds, and each has its own section:
 | a new kind of biological process | a conversion A to B, a riboswitch | `cBlocks.py` | [Blocks](#2-adding-a-block-a-new-model-term) |
 | a new numerical method | Heun, RK45, implicit Euler | `cModel.py` | [Integrators](#3-adding-an-integrator) |
 
-Please read [How the pieces fit](#0-how-the-pieces-fit) first. It is short, and it explains rules that every section below relies on.
+All the code lives in `app/`, and the file names in this guide are relative to it (`cBlocks.py` is `app/cBlocks.py`). The automatic tests are in `tests/`, at the root of the repository.
+
+Please read [How the pieces fit](#0-how-the-pieces-fit) first. It is short, and it explains rules that every section below relies on. When your change is ready, [Submitting a change](#6-submitting-a-change) explains how to send it, and [Publishing a release](#7-publishing-a-release) how a new version is published.
 
 ---
 
@@ -52,7 +54,14 @@ These are the layers, from the bottom up:
 
 ### Setting up and checking that everything works
 
-Follow the installation steps in `README.md`. Then check that the headless core runs and gives the reference numbers:
+Follow the installation steps in `README.md`. Then run the tests from the root of the repository:
+
+```bash
+python -m pip install pytest
+python -m pytest
+```
+
+They load the three example circuits and check that they give the reference numbers. To do the same by hand, run this from inside `app/`:
 
 ```python
 from cCompiler import read_circuit_json
@@ -315,6 +324,7 @@ These are optional, but a block feels finished when it has them:
 | `cSBML.py` (`_SBMLImporter`) | Pattern matching so that SBML files from other tools (COPASI...) are rebuilt with your block. Without it, foreign files fall back to existing blocks or list the term in the import warnings. Exporting your block, and re-importing our own SBML files, works without any change because the board travels in the annotation. |
 | `docs/guide.md` | A short paragraph and, ideally, a picture in `docs/img/`. |
 | `examples/` | A small circuit that uses the block. |
+| `tests/test_smoke.py` (root of the repository) | A line in `REFERENCE` for that circuit, with a species and its value at t = 30, so the tests check it from then on. |
 
 ### 2.9 Check it
 
@@ -339,7 +349,7 @@ These are optional, but a block feels finished when it has them:
 2. Compare against a case you can solve on paper (exponential decay, a steady state, conservation of A + B).
 3. Open the GUI, place the block, wire every pin, move every option and slider, and check the diagnostics panel.
 4. Export to JSON and to SBML, and import both again.
-5. Load the three files in `examples/` and check that they still give the same results.
+5. Run `python -m pytest` from the root of the repository. The example circuits must still give the same results.
 
 ---
 
@@ -429,7 +439,7 @@ for solver in ("RK4", "Heun", "Euler"):
 # Euler 8.929495...
 ```
 
-Also test a circuit with a pulse supply (to check the stage times) and one with a rapid-equilibrium binding (to check that algebraic variables are refreshed correctly).
+Also test a circuit with a pulse supply (to check the stage times) and one with a rapid-equilibrium binding (to check that algebraic variables are refreshed correctly). Finally, run `python -m pytest`: a new integrator must not change the RK4 results.
 
 ---
 
@@ -438,10 +448,11 @@ Also test a circuit with a pulse supply (to check the stage times) and one with 
 * **The JSON format.** If you change the circuit file format in a way old readers cannot handle, increase `GRAPH_FORMAT_VERSION` in `cCompiler.py`, and make `normalize_graph()` fill in defaults so that old files keep loading.
 * **Colours and fonts.** Every colour lives in `cStyle.py`, including the pin colours of `cBlocks` and the icon colours. To create a new theme, copy one of the theme dicts and add it to `THEMES`.
 * **The user guide.** `docs/guide.md` is plain Markdown rendered inside the app. Edit it freely, and put pictures in `docs/img/`.
+* **Results that change on purpose.** If a fix or a new equation changes what the example circuits give, the tests will fail. Check that the new numbers are right, update `REFERENCE` in `tests/test_smoke.py`, and say in `CHANGELOG.md` that the results change.
 
 ## 5. Code style
 
-* Python 3.10 or newer, and the standard library wherever possible. The only dependency is `dearpygui`, pinned in `requirements.txt`. Adding a dependency needs a good reason.
+* Python 3.10 or newer, and the standard library wherever possible. The only dependency of the app is `dearpygui`, pinned in `requirements.txt`. Adding a dependency needs a good reason. `pytest` is only needed to run the tests.
 * Every module starts with a docstring that says what it is for and how it connects to the others. Please keep it up to date when you change the module's role.
 * Comments explain **why**, not what. If a line exists because of a bug or a numerical subtlety, say so next to it (see `solve_complex()` in `cBareBones.py`).
 * Code, comments, hints and the guide are written in English, so that teams from any country can use them.
@@ -449,14 +460,54 @@ Also test a circuit with a pulse supply (to check the stage times) and one with 
 
 ## 6. Submitting a change
 
-These steps follow the rules shared by the whole repository, described in the root `CONTRIBUTING.md`.
-
-1. Create a branch from `main` whose name starts with the folder, followed by a short description (`rk4-app/block-conversion`, `rk4-app/solver-heun`).
-2. Keep each merge request to one topic: one block, one operator, or one integrator.
-3. Run the checks of the relevant section above, and say in the merge request which ones you ran.
-4. Add an entry under **[Unreleased]** in `CHANGELOG.md`, in the right category (Added, Changed, Fixed, Removed).
+1. Create a branch from `main` with a short description as its name (`block-conversion`, `solver-heun`).
+2. Keep each pull request to one topic: one block, one operator, or one integrator.
+3. Run the checks of the relevant section above, and say in the pull request which ones you ran.
+4. Add an entry under **[Unreleased]** in `CHANGELOG.md`, in the right category (Added, Changed, Fixed, Removed). Write it for the people who use the app: what changes for them, not which function changed.
 5. If you added a block or a solver, update the feature list in `README.md` and, where it helps, `docs/guide.md`.
+
+The tests run automatically on Windows, Linux and macOS for every push and pull request (the **Tests** workflow, in the **Actions** tab on GitHub). A pull request is merged only when all three pass.
 
 If you are unsure whether an idea fits the project, open an issue first and we will be happy to talk it through. Keep in mind that the program is aimed at students exploring circuits; parameter optimisation is outside its scope.
 
 You can reach us through our [team wiki](https://2026.igem.wiki/upf-barcelona/index.html).
+
+## 7. Publishing a release
+
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html), `MAJOR.MINOR.PATCH`:
+
+* **PATCH** (1.1.0 -> 1.1.1): bug fixes only.
+* **MINOR** (1.1.1 -> 1.2.0): new features that keep old circuits working.
+* **MAJOR** (1.2.0 -> 2.0.0): a change that breaks something, such as the circuit file format.
+
+To publish version 1.2.0:
+
+1. In `app/app.json`, set `"version"` to `"1.2.0"`. Leave `"min_launcher"` as it is unless the dependencies in `requirements.txt` change.
+2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [1.2.0] - YYYY-MM-DD` with today's date, add a new empty `## [Unreleased]` above it, and update the links at the end of the file.
+3. Commit and push, then create and push the tag:
+
+   ```bash
+   git tag v1.2.0
+   git push origin v1.2.0
+   ```
+
+The tag starts the **Release app** workflow (`.github/workflows/release-app.yml`), which:
+
+1. checks that the tag matches the version in `app/app.json`, and stops if it does not;
+2. runs the tests on Windows, Linux and macOS;
+3. packages `app/` with `scripts/make_release.py` into `RK4-app-1.2.0.zip` and a `manifest.json` with its version and SHA-256;
+4. takes the release notes from the `[1.2.0]` section of `CHANGELOG.md`, and stops if there is none;
+5. publishes a GitHub Release with both files, marked as the latest.
+
+If the workflow stops before publishing, fix the problem, commit, and move the tag to the new commit:
+
+```bash
+git tag -d v1.2.0
+git push origin :refs/tags/v1.2.0
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+Once a release is published, never move or reuse its tag. To fix something in it, publish a new PATCH version instead.
+
+To check the package before tagging, run `python scripts/make_release.py` locally: it writes the same zip and manifest into `dist/`, which git ignores.

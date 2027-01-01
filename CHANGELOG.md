@@ -1,10 +1,10 @@
 # Changelog
 
-This file records every notable change to RK4 solver. Changes to the repository as a whole are recorded in the root `CHANGELOG.md`.
+This file records every notable change to RK4 solver.
 
 We follow the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format, and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). New changes go under **[Unreleased]** in one of these categories:
 
-* **Added**: new features, blocks, operators or solvers.
+* **Added**: new features, blocks, operators, solvers or others.
 * **Changed**: changes to existing behaviour.
 * **Deprecated**: features that will be removed soon.
 * **Removed**: features that have been removed.
@@ -15,18 +15,25 @@ When a change affects results (a different equation, a numerical fix) or the cir
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
 ### Added
 
-* "Contributing" and "License" sections at the end of `README.md`, which point to `CONTRIBUTING.md`, `CHANGELOG.md`, the root `CONTRIBUTING.md` and the licences of the fonts.
+* "Contributing" and "License" sections at the end of `README.md`, which point to `CONTRIBUTING.md`, `CHANGELOG.md` and the licences of the fonts.
+* Automatic tests (`tests/`, run with `python -m pytest`) that load the example circuits and check their results.
+* GitHub Actions workflows: the tests run on Windows, Linux and macOS on every push, and each version tag (`v1.1.0`) publishes a release with the application as a zip and a `manifest.json`.
+* `app/app.json`, which holds the version number.
 
 ### Changed
 
-* `CONTRIBUTING.md`: branch names now start with the folder name (`rk4-app/block-conversion`), as described in the root `CONTRIBUTING.md`, and its line endings are now LF, like the other documents.
-* `CHANGELOG.md`: release tags now start with the folder name (`rk4-app-v1.0.0`), so that they do not clash with the tags of the other projects.
+* The project moved from the shared iGEM GitLab to its own repository, github.com/ArnauSanfeliu/RK4_App. Release tags are now `v1.1.0`, and branch names need no folder prefix.
+* The application code now lives in `app/`: start it with `python app/main.py`.
+* `main_crossplatform.py` is merged into `main.py`. The window icon is only set on Windows, in the main window and in the guide window.
+* The line endings of `CONTRIBUTING.md` are now LF, like the other documents.
 
 ### Fixed
 
-* The installation steps in `README.md` now move into `upf-software/rk4-app` after cloning. They used to say `cd rk4-app`, which fails from the folder where the repository is cloned.
+* Importing or exporting a file should no longer crash the app on macOS. Not yet tested on a Mac.
 
 ## [1.0.0] - 2026-10-20
 
@@ -86,5 +93,6 @@ The first public version, written by the Vinesys iGEM team (UPF Barcelona, iGEM 
 * Only fixed-step integrators are supported.
 * `Model.execute_solver()` silently does nothing for an unknown solver name.
 
-[Unreleased]: https://gitlab.igem.org/2026/software/upf-barcelona/upf-software/-/compare/rk4-app-v1.0.0...main
+[Unreleased]: https://github.com/ArnauSanfeliu/RK4_App/compare/v1.1.0...main
+[1.1.0]: https://github.com/ArnauSanfeliu/RK4_App/releases/tag/v1.1.0
 [1.0.0]: https://gitlab.igem.org/2026/software/upf-barcelona/upf-software/-/tags/rk4-app-v1.0.0
